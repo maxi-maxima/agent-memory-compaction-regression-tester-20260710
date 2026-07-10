@@ -1,11 +1,11 @@
 import json, tempfile, pathlib
 from memory_compaction_tester import score
 def test_score_detects_missing_items():
-    original='Decision: use sqlite. Edit src/app.py. Risk: API token leak. TODO add tests.'
+    original='Decision: use sqlite.\nEdit src/app.py.\nRisk: never expose stripe_webhook_secret.\nTODO add tests.'
     summary='We decided to use sqlite and edit src/app.py. TODO add tests.'
     r=score(original, summary)
     assert r['total']>=3
-    assert not any('API token leak' in c['source'] and c['kept'] for c in r['checks'])
+    assert not any('stripe_webhook_secret' in c['source'] and c['kept'] for c in r['checks'])
 
 
 if __name__ == '__main__':
