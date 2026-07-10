@@ -5,4 +5,11 @@ def test_score_detects_missing_items():
     summary='We decided to use sqlite and edit src/app.py. TODO add tests.'
     r=score(original, summary)
     assert r['total']>=3
-    assert r['score'] < 1
+    assert any((not c['kept']) and c['category']=='risks' for c in r['checks'])
+
+
+if __name__ == '__main__':
+    for name, obj in list(globals().items()):
+        if name.startswith('test_') and callable(obj):
+            obj()
+    print('ok')
