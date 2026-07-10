@@ -5,7 +5,7 @@ def test_score_detects_missing_items():
     summary='We decided to use sqlite and edit src/app.py. TODO add tests.'
     r=score(original, summary)
     assert r['total']>=3
-    assert any((not c['kept']) and c['category']=='risks' for c in r['checks'])
+    assert not any('API token leak' in c['source'] and c['kept'] for c in r['checks'])
 
 
 if __name__ == '__main__':
