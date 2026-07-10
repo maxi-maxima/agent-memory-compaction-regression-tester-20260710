@@ -1,0 +1,4 @@
+Decision: use SQLite for the local cache.
+Edited src/cache.py and config.yaml.
+Risk: do not log API token values.
+TODO: add tests for cache expiry.
